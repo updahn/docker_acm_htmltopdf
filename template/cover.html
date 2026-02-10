@@ -1,0 +1,120 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ contest_title }}</title>
+    <style>
+      @page { margin: 2cm; size: A4; }
+      body {
+        font-family: 'SimSun', '宋体', 'Microsoft YaHei', sans-serif !important;
+        background-color: white;
+        color: black;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .top-section {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding-top: 2cm;
+      }
+      .contest-title {
+        font-size: 28px !important;
+        font-weight: bold !important;
+        margin-bottom: 40px;
+        line-height: 1.4;
+        color: black;
+      }
+      .contest-type {
+        font-size: 18px !important;
+        font-weight: bold !important;
+        margin-bottom: 20px;
+        color: black;
+      }
+      .contest-date {
+        font-size: 16px !important;
+        margin-bottom: 20px;
+        color: black;
+      }
+      .school-logo {
+        margin: 40px 0;
+      }
+      .school-logo img {
+        width: 120px;
+        height: 120px;
+        display: block;
+        margin: 0 auto;
+      }
+      .bottom-section {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        padding-bottom: 2cm;
+        margin-top: auto;
+        page-break-inside: avoid;
+      }
+      .warning-section {
+        margin-bottom: 30px;
+      }
+      .warning-chinese {
+        font-size: 18px !important;
+        margin-bottom: 15px;
+        color: black;
+      }
+      .warning-english {
+        font-size: 16px !important;
+        font-style: italic;
+        color: black;
+      }
+      .organizer-section {
+        margin-top: 30px;
+        width: 100%;
+      }
+      .organizer-title {
+        font-size: 18px !important;
+        font-weight: bold !important;
+        margin-bottom: 10px;
+        color: black;
+      }
+      .organizer-name {
+        font-size: 16px !important;
+        margin-bottom: 20px;
+        color: black;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top-section">
+      <div class="contest-title">{{ contest_title }}</div>
+      <div class="contest-type">{{ contest_type }}</div>
+      <div class="contest-date">{{ contest_data }}</div>
+      <div class="school-logo">
+        <img src="img/nyoj.png" alt="学校Logo" />
+      </div>
+    </div>
+    <div class="bottom-section">
+      <div class="warning-section">
+        <div class="warning-chinese">{{ warning_text_chinese }}</div>
+        <div class="warning-english">{{ warning_text_english }}</div>
+      </div>
+      <div class="organizer-section">
+        {% if host_organization %}
+        <div class="organizer-title">{{ host_org_title }}</div>
+        <div class="organizer-name">{{ host_organization }}</div>
+        {% endif %}
+        {% if organizing_organization %}
+        <div class="organizer-title">{{ organizing_org_title }}</div>
+        <div class="organizer-name">{{ organizing_organization }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>

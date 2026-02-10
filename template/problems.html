@@ -1,0 +1,120 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{ contest_title }}</title>
+    <style>
+      @page { margin: 2cm; size: A4; }
+      body {
+        font-family: 'SimSun', '宋体', 'Microsoft YaHei', sans-serif !important;
+        background-color: white;
+        color: black;
+        line-height: 1.6;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+      .content-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: center;
+        padding-top: 3cm;
+        padding-bottom: 2cm;
+      }
+      .problems-title {
+        font-size: 24px !important;
+        font-weight: bold !important;
+        margin-bottom: 40px;
+        color: black;
+      }
+      .problems-table {
+        width: 85%;
+        max-width: 500px;
+        border-collapse: collapse;
+        border-top: 2px solid black;
+        border-bottom: 2px solid black;
+        margin: 0 auto 80px;
+        font-family: 'SimSun', '宋体', 'Microsoft YaHei', sans-serif !important;
+      }
+      .problems-table th {
+        padding: 8px 6px;
+        text-align: center;
+        font-weight: bold !important;
+        border-top: 1px solid black;
+        border-bottom: 1px solid black;
+        font-size: 14px !important;
+      }
+      .problems-table td {
+        padding: 6px 5px;
+        text-align: center;
+        border-top: 1px solid black;
+        border-bottom: 1px solid black;
+        font-size: 12px !important;
+        color: black;
+      }
+      .problems-table th:nth-child(1), .problems-table td:nth-child(1) { width: 12%; }
+      .problems-table th:nth-child(2), .problems-table td:nth-child(2) { width: 50%; text-align: left; padding-left: 10px; }
+      .problems-table th:nth-child(3), .problems-table td:nth-child(3) { width: 19%; font-size: 11px !important; }
+      .problems-table th:nth-child(4), .problems-table td:nth-child(4) { width: 19%; font-size: 11px !important; }
+      .footer-section {
+        flex: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: center;
+        padding-bottom: 2cm;
+        margin-top: auto;
+        width: 100%;
+      }
+      .page-footer {
+        font-size: 16px !important;
+        line-height: 1.8;
+        text-align: center;
+        color: black;
+        width: 100%;
+      }
+      .page-footer div {
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content-section">
+      <div class="problems-title">{{ problems_title }}</div>
+      <table class="problems-table">
+        <thead>
+          <tr>
+            <th>{{ table_header_id }}</th>
+            <th>{{ table_header_title }}</th>
+            <th>{{ table_header_time }}</th>
+            <th>{{ table_header_memory }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for problem in contest_problems %}
+          <tr>
+            <td>{{ problem.id }}</td>
+            <td>{{ problem.title }}</td>
+            <td>{{ problem.time_limit }}</td>
+            <td>{{ problem.memory_limit }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-section">
+      <div class="page-footer">
+        {% if show_page_count %}
+        <div>{{ footer_line1_page }}</div>
+        {% else %}
+        <div>{{ footer_line1 }}</div>
+        {% endif %}
+        <div>{{ footer_line2 }}</div>
+      </div>
+    </div>
+  </body>
+</html>

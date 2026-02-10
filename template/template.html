@@ -1,0 +1,90 @@
+<html lang="en">
+  <head>
+    <meta http-equiv="content-type" content="text/html;charset=utf-8" />
+    <title>{{ title }}</title>
+    <style>
+      body {
+        font-family: 'SimSun', '宋体', 'Microsoft YaHei', sans-serif !important;
+        line-height: 1.6;
+      }
+      .title {
+        text-align: left;
+        font-size: 18px;
+        margin-bottom: 10px;
+      }
+      .info {
+        margin-left: 15px;
+        margin-bottom: 20px;
+      }
+      .content, .input, .output, .hint {
+        margin-bottom: 20px;
+        text-align: left;
+      }
+      h2 {
+        text-align: left !important;
+      }
+      table {
+        margin: 10px auto;
+        width: 100%;
+        border-collapse: collapse;
+        border-top: 2px solid black;
+        border-bottom: 2px solid black;
+        border-left: none;
+        border-right: none;
+      }
+      th, td {
+        border-top: 1px solid black;
+        border-bottom: 1px solid black;
+        border-left: none;
+        border-right: none;
+        padding: 15px 12px;
+        width: 50%;
+      }
+      .hljs-center { text-align: center !important; }
+      .hljs-right { text-align: right !important; }
+      .hljs-left { text-align: left !important; }
+      [data-align='center'], [align='center'] { text-align: center !important; }
+      [data-align='right'], [align='right'] { text-align: right !important; }
+      [data-align='left'], [align='left'] { text-align: left !important; }
+    </style>
+  </head>
+  <body>
+    <div class="title"><h1>{{ title }}</h1></div>
+    <div class="info">
+      <p><strong>{{ timeLimit_title }}: </strong> {{ timeLimit }} {{ timeLimit_unit }}</p>
+      <p><strong>{{ memoryLimit_title }}: </strong> {{ memoryLimit }} {{ memoryLimit_unit }}</p>
+    </div>
+    {% if description %}
+    <div class="content">
+      <h2 style="text-align: left">{{ description_title }}</h2>
+      {{ description }}
+    </div>
+    {% endif %}
+    {% if input %}
+    <div class="input">
+      <h2 style="text-align: left">{{ input_title }}</h2>
+      {{ input }}
+    </div>
+    {% endif %}
+    {% if output %}
+    <div class="output">
+      <h2 style="text-align: left">{{ output_title }}</h2>
+      {{ output }}
+    </div>
+    {% endif %}
+    {% if hint %}
+    <div class="hint">
+      <h2 style="text-align: left">{{ hint_title }}</h2>
+      {{ hint }}
+    </div>
+    {% endif %}
+    {% if examples_title %}
+    <h2 style="text-align: left">{{ examples_title }}</h2>
+    {{ examples }}
+    {% endif %}
+    {% if selections_title %}
+    <h2 style="text-align: left">{{ selections_title }}</h2>
+    {{ selections }}
+    {% endif %}
+  </body>
+</html>

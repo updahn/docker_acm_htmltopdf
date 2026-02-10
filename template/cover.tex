@@ -1,0 +1,62 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{fontspec}
+
+\geometry{a4paper,margin=2cm}
+\pagestyle{empty}
+\setmainfont{Latin Modern Roman}
+
+\begin{document}
+\vspace*{3cm}
+
+\begin{center}
+    {\fontsize{28pt}{34pt}\selectfont\bfseries {{CONTEST_TITLE}}}
+\end{center}
+
+\vspace{2cm}
+
+\begin{center}
+    {\fontsize{16pt}{20pt}\selectfont {{CONTEST_TYPE}}}
+\end{center}
+
+\vspace{1.5cm}
+
+\begin{center}
+    {\fontsize{14pt}{18pt}\selectfont {{CONTEST_DATE}}}
+\end{center}
+
+\vspace{2cm}
+
+\IfFileExists{{{LOGO_PATH}}}{%
+    \begin{center}
+        \includegraphics[width=3cm]{{{LOGO_PATH}}}
+    \end{center}%
+}{}
+
+\vspace{1.5cm}
+
+\begin{center}
+    {\fontsize{12pt}{16pt}\selectfont {{WARNING_TEXT}}}
+\end{center}
+
+\vspace{2cm}
+
+\begin{center}
+{\fontsize{12pt}{16pt}\selectfont\bfseries {{HOST_ORG_TITLE}}}
+
+\vspace{0.3cm}
+
+{\fontsize{11pt}{15pt}\selectfont {{HOST_ORG}}}
+
+\vspace{1cm}
+
+{\fontsize{12pt}{16pt}\selectfont\bfseries {{ORGANIZING_ORG_TITLE}}}
+
+\vspace{0.3cm}
+
+{\fontsize{11pt}{15pt}\selectfont {{ORGANIZING_ORG}}}
+\end{center}
+
+\end{document}

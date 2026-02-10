@@ -1,0 +1,51 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[UTF8]{ctex}
+\usepackage{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{fontspec}
+
+\geometry{a4paper,margin=2cm}
+\pagestyle{empty}
+\setmainfont{Latin Modern Roman}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\extrarowheight}{1pt}
+\setlength{\tabcolsep}{4pt}
+
+\begin{document}
+\vspace*{2cm}
+
+\begin{center}
+    {\fontsize{24pt}{29pt}\selectfont\bfseries {{CONTEST_TITLE}}}
+\end{center}
+
+\vspace{2cm}
+
+\begin{center}
+    {\fontsize{18pt}{22pt}\selectfont\bfseries {{PROBLEMS_TITLE}}}
+\end{center}
+
+\vspace{1cm}
+
+\begin{center}
+\begin{tabular*}{0.8\textwidth}{@{\extracolsep{\fill}}cccc@{}}
+\hline
+\textbf{{{TABLE_HEADER_ID}}} & \textbf{{{TABLE_HEADER_TITLE}}} & \textbf{{{TABLE_HEADER_TIME}}} & \textbf{{{TABLE_HEADER_MEMORY}}} \\
+\hline
+{{PROBLEM_ROWS}}
+\end{tabular*}
+\end{center}
+
+\vfill
+
+\begin{center}
+{\fontsize{11pt}{15pt}\selectfont {{FOOTER_LINE1}}}
+
+\vspace{0.5cm}
+
+{\fontsize{11pt}{15pt}\selectfont {{FOOTER_LINE2}}}
+\end{center}
+
+\end{document}
